@@ -1,0 +1,30 @@
+{
+  "project_name": "ClawOS",
+  "status": "Active / Sprint 4 Pre-start",
+  "nodes": {
+    "cloud_brain": {
+      "id": "vm-0-4-opencloudos-1",
+      "tailscale_ip": "100.109.207.128",
+      "role": "Central Hub / Whisper Engine"
+    },
+    "build_machine": {
+      "id": "mackbookpro",
+      "tailscale_ip": "100.111.202.30",
+      "ssh_user": "leio",
+      "sdk_path": "/opt/homebrew/share/android-commandlinetools",
+      "role": "APK Builder"
+    },
+    "edge_node": {
+      "id": "pixel6",
+      "tailscale_ip": "100.96.54.73",
+      "adb_port": 33837,
+      "serial": "0C211FDF600070",
+      "role": "Primary UI / Sensors"
+    }
+  },
+  "tunnels": {
+    "adb_bridge": "Singapore -> Mac -> Pixel 6 (via ADB -H)",
+    "ssh_tunnel": "127.0.0.1:33837 (Local) -> 100.96.54.73:33837 (Remote)"
+  },
+  "local_listener": "ClawOS/brain_listener_v3.py (Polling Mode)"
+}

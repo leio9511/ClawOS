@@ -1,0 +1,177 @@
+{
+  "spec_version": "0.1",
+  "generated_at": "2026-03-08T02:06:00Z",
+  "source_document": "docs/prd_v0.1_draft.md",
+  "launcher": {
+    "package_name": "com.lobster.shell",
+    "app_name": "Lobster Shell",
+    "version": "0.1.0"
+  },
+  "activities": {
+    "main": {
+      "name": "HomeActivity",
+      "full_name": "com.lobster.shell.HomeActivity",
+      "description": "主界面入口，承载语音交互和卡片展示",
+      "launch_mode": "singleTask",
+      "theme": "Theme.Lobster.Shell"
+    },
+    "oobe": {
+      "name": "OOBEActivity",
+      "full_name": "com.lobster.shell.oobe.OOBEActivity",
+      "description": "首次开机引导流程",
+      "priority": "P0"
+    }
+  },
+  "gesture_detection": {
+    "panic_switch": {
+      "name": "三指上滑手势",
+      "purpose": "一键退回原生Android系统",
+      "detection_logic": {
+        "step_1": {
+          "description": "同时检测到3个触点",
+          "condition": "pointer_count == 3",
+          "time_constraint": "三指必须在200ms内同时触达屏幕"
+        },
+        "step_2": {
+          "description": "触点Y坐标在屏幕底部10%区域内",
+          "condition": "start_y > screenHeight * 0.9",
+          "y_coordinate": {
+            "min": "screenHeight * 0.9",
+            "max": "screenHeight"
+          }
+        },
+        "step_3": {
+          "description": "所有触点向上移动",
+          "condition": "current_y < start_y for all pointers",
+          "direction": "向上 (Y轴减小方向)"
+        },
+        "step_4": {
+          "description": "移动总距离 > 屏幕高度的30%",
+          "condition": "total_distance > screenHeight * 0.3",
+          "threshold": "screenHeight * 0.3"
+        }
+      },
+      "anti_false_trigger": {
+        "time_constraint": {
+          "description": "三指必须在200ms内同时触达",
+          "value_ms": 200
+        },
+        "velocity_constraint": {
+          "description": "滑动速度必须超过阈值",
+          "purpose": "防止慢速滑动误触发",
+          "min_velocity": "需根据实际设备调优"
+        },
+        "distance_constraint": {
+          "description": "滑动距离达标才触发",
+          "purpose": "防止轻微移动误触发"
+        }
+      },
+      "trigger_confirmation": {
+        "visual": "画面渐隐",
+        "audio": "退出音效",
+        "timeout_ms": 1000,
+        "action": "完全退出到原生系统"
+      },
+      "response_time_requirement": "< 100ms"
+    },
+    "long_press_speak": {
+      "name": "长按说话",
+      "purpose": "触发语音交互",
+      "detection_logic": {
+        "trigger_duration_ms": 500,
+        "description": "屏幕任意区域长按超过0.5秒触发",
+        "area": "屏幕任意位置"
+      },
+      "haptic_feedback": {
+        "light_press": "无反馈",
+        "threshold_reached": "轻微震动",
+        "recording_start": "连续轻震动（可选）"
+      },
+      "priority": "长按 > 滑动 > 点击，系统手势优先级最高"
+    }
+  },
+  "core_components": {
+    "panic_switch_listener": {
+      "type": "独立进程服务",
+      "purpose": "即使主进程崩溃也能响应Panic Switch",
+      "priority": "最高优先级线程",
+      "reliability": "> 99.9% 成功率"
+    },
+    "waveform_animation": {
+      "description": "动态波形展示",
+      "style": {
+        "colors": ["#0088FF", "#00CCFF"],
+        "frame_rate": 60,
+        "gradient": "渐变蓝色"
+      }
+    },
+    "card_system": {
+      "types": [
+        "文本回复卡片",
+        "信息展示卡片", 
+        "操作确认卡片",
+        "多选卡片",
+        "进度卡片",
+        "错误提示卡片"
+      ],
+      "animation": {
+        "appear": "从底部滑入 + 轻微放大 (0.95 → 1.0)",
+        "disappear": "向下滑出 + 轻微缩小 (1.0 → 0.95)",
+        "duration_ms": "200-300"
+      },
+      "stack_limit": 5
+    }
+  },
+  "performance_requirements": {
+    "cold_start_time": "< 2秒",
+    "hot_start_time": "< 0.5秒",
+    "voice_recognition_response": "< 1秒",
+    "card_render_time": "< 100ms",
+    "panic_switch_response": "< 100ms",
+    "memory_usage": "< 200MB",
+    "cpu_idle": "< 10%",
+    "battery_drain": "< 5% / 小时"
+  },
+  "compatibility": {
+    "android_version": "Android 10+ (API 29+)",
+    "screen_size": "手机 (5-7英寸) 优先",
+    "resolution": "自适应主流分辨率"
+  },
+  "mvp_features": [
+    {
+      "name": "OOBE流程",
+      "priority": "P0",
+      "description": "首次开机引导，建立信任和透明授权"
+    },
+    {
+      "name": "长按说话",
+      "priority": "P0",
+      "description": "核心语音交互方式"
+    },
+    {
+      "name": "动态波形",
+      "priority": "P0",
+      "description": "录音时的视觉反馈"
+    },
+    {
+      "name": "卡片反馈",
+      "priority": "P0",
+      "description": "AI响应的展示形式"
+    },
+    {
+      "name": "Panic Switch",
+      "priority": "P0",
+      "description": "三指上滑安全退出机制"
+    },
+    {
+      "name": "基础语音识别",
+      "priority": "P0",
+      "description": "核心AI能力"
+    },
+    {
+      "name": "基础TTS",
+      "priority": "P0",
+      "description": "语音反馈能力"
+    }
+  ]
+}

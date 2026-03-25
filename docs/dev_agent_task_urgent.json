@@ -1,0 +1,122 @@
+{
+  "task_id": "DEV-URGENT-20260308-001",
+  "priority": "P0-URGENT",
+  "created_at": "2026-03-08T02:08:00Z",
+  "deadline": "2026-03-08T18:00:00Z",
+  "boss_requirement": "今天必须看到实机运行结果",
+  
+  "task_title": "Lobster Shell MVP - 首个可运行版本",
+  
+  "objective": "在今日内交付一个可在Android设备上运行的Lobster Shell原型，包含Launcher接管和基础卡片展示。",
+  
+  "minimal_scope": {
+    "must_have": [
+      "Launcher声明生效（可设置为默认桌面）",
+      "主界面渲染（深色背景+提示文字）",
+      "长按触发语音界面（显示波形占位）",
+      "展示一张测试卡片（欢迎卡片）",
+      "Panic Switch三指上滑退出"
+    ],
+    "nice_to_have": [
+      "波形动画",
+      "卡片滑动关闭"
+    ],
+    "out_of_scope": [
+      "语音识别",
+      "AI对话",
+      "完整OOBE",
+      "状态保存"
+    ]
+  },
+  
+  "tech_specs": {
+    "manifest_activity": {
+      "name": ".LobsterLauncherActivity",
+      "intent_filter": ["HOME", "DEFAULT"],
+      "see_file": "docs/specs_core_params.json"
+    },
+    "ui_layout": {
+      "root_background": "#0A0A0F",
+      "hint_text": "长按屏幕，开始说话",
+      "hint_color": "#80FFFFFF",
+      "see_file": "docs/specs_core_params.json"
+    },
+    "card_json": {
+      "definition_file": "docs/card_definitions_v0.1.json",
+      "test_card_id": "test_welcome"
+    }
+  },
+  
+  "implementation_checklist": [
+    {
+      "step": 1,
+      "task": "创建Android项目",
+      "package": "com.lobster.shell",
+      "minSdk": 29,
+      "targetSdk": 34
+    },
+    {
+      "step": 2,
+      "task": "配置Launcher Activity",
+      "file": "AndroidManifest.xml",
+      "reference": "specs_core_params.json#launcher_declaration"
+    },
+    {
+      "step": 3,
+      "task": "实现主界面布局",
+      "file": "res/layout/activity_launcher.xml",
+      "reference": "specs_core_params.json#base_ui_layout"
+    },
+    {
+      "step": 4,
+      "task": "实现长按检测",
+      "threshold_ms": 500,
+      "action": "显示语音界面overlay"
+    },
+    {
+      "step": 5,
+      "task": "实现卡片渲染",
+      "use": "MaterialCardView",
+      "reference": "card_definitions_v0.1.json#test_cards"
+    },
+    {
+      "step": 6,
+      "task": "实现Panic Switch",
+      "gesture": "三指上滑",
+      "reference": "specs_core_params.json#gesture_config.panic_switch"
+    },
+    {
+      "step": 7,
+      "task": "打包APK并安装测试",
+      "target": "实机运行"
+    }
+  ],
+  
+  "test_scenario": {
+    "step_1": "安装APK",
+    "step_2": "设置为默认Launcher",
+    "step_3": "验证主界面显示",
+    "step_4": "长按屏幕，验证语音界面弹出",
+    "step_5": "松手后，验证欢迎卡片展示",
+    "step_6": "三指上滑，验证退出到原生Launcher"
+  },
+  
+  "deliverables": {
+    "files": [
+      "LobsterShell-debug.apk",
+      "source_code_zip"
+    ],
+    "demo": "录屏展示上述测试场景"
+  },
+  
+  "contacts": {
+    "pm_agent": "PM_Agent_Lobster",
+    "spec_files": [
+      "/root/.openclaw/workspace/docs/specs_core_params.json",
+      "/root/.openclaw/workspace/docs/card_definitions_v0.1.json",
+      "/root/.openclaw/workspace/docs/dev_tasks_m1_launcher_takeover.md"
+    ]
+  },
+  
+  "notes": "时间紧迫，先实现骨架，不追求完美。今日必须跑通基本流程。"
+}

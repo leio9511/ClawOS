@@ -1,0 +1,440 @@
+{
+  "version": "0.1.0",
+  "created_at": "2026-03-08T02:06:00Z",
+  "author": "PM_Agent_Lobster",
+  "status": "DRAFT",
+  "description": "Lobster Shell交互卡片JSON定义 - 首版草案",
+  
+  "card_spec": {
+    "base_structure": {
+      "card_id": "string (unique identifier)",
+      "card_type": "enum (text|info|confirm|select|progress|error)",
+      "timestamp": "number (unix timestamp ms)",
+      "priority": "enum (low|medium|high)",
+      "ttl_seconds": "number (time to live, 0 = permanent)",
+      "dismissible": "boolean",
+      "animation": {
+        "enter": "slide_up|fade_in|scale_in",
+        "exit": "slide_down|fade_out|scale_out",
+        "duration_ms": 250
+      }
+    },
+    
+    "shared_elements": {
+      "header": {
+        "icon": "string (drawable name or emoji)",
+        "title": "string",
+        "subtitle": "string (optional)",
+        "action_button": {
+          "icon": "string",
+          "action": "string (action type)"
+        }
+      },
+      "footer": {
+        "buttons": [
+          {
+            "text": "string",
+            "style": "primary|secondary|danger",
+            "action": "string"
+          }
+        ]
+      }
+    }
+  },
+  
+  "card_types": {
+    "text_reply": {
+      "description": "AI文本回复卡片",
+      "schema": {
+        "card_type": "text",
+        "avatar": {
+          "emoji": "🤖",
+          "name": "Lobster"
+        },
+        "content": {
+          "text": "string (markdown supported)",
+          "voice_playback": "boolean"
+        },
+        "actions": [
+          {"type": "copy", "icon": "copy", "label": "复制"},
+          {"type": "speak", "icon": "volume", "label": "朗读"},
+          {"type": "more", "icon": "more", "label": "更多"}
+        ]
+      },
+      "example": {
+        "card_id": "card_20260308_001",
+        "card_type": "text",
+        "timestamp": 1709868360000,
+        "priority": "low",
+        "dismissible": true,
+        "animation": {"enter": "slide_up", "duration_ms": 250},
+        "avatar": {"emoji": "🤖", "name": "Lobster"},
+        "content": {
+          "text": "今天天气不错，适合出门散步。\n北京目前22度，空气质量优。",
+          "voice_playback": false
+        },
+        "actions": [
+          {"type": "copy", "icon": "ic_copy", "label": "复制"},
+          {"type": "speak", "icon": "ic_volume", "label": "朗读"}
+        ]
+      }
+    },
+    
+    "info_display": {
+      "description": "信息展示卡片",
+      "schema": {
+        "card_type": "info",
+        "header": {
+          "icon": "string (emoji or icon name)",
+          "title": "string"
+        },
+        "items": [
+          {
+            "icon": "string (optional)",
+            "label": "string",
+            "value": "string",
+            "subtext": "string (optional)",
+            "action": "string (optional)"
+          }
+        ],
+        "footer": {
+          "buttons": ["array of action buttons"]
+        }
+      },
+      "example": {
+        "card_id": "card_20260308_002",
+        "card_type": "info",
+        "timestamp": 1709868360000,
+        "priority": "medium",
+        "header": {
+          "icon": "📅",
+          "title": "明天的日程"
+        },
+        "items": [
+          {
+            "icon": "👥",
+            "label": "09:00",
+            "value": "团队会议",
+            "subtext": "会议室A",
+            "action": "open_calendar"
+          },
+          {
+            "icon": "📱",
+            "label": "14:00",
+            "value": "产品评审",
+            "subtext": "在线",
+            "action": "join_meeting"
+          },
+          {
+            "icon": "💪",
+            "label": "19:00",
+            "value": "健身",
+            "subtext": "健身房"
+          }
+        ],
+        "footer": {
+          "buttons": [
+            {"text": "查看全部", "style": "primary", "action": "view_all"},
+            {"text": "添加日程", "style": "secondary", "action": "add_event"}
+          ]
+        }
+      }
+    },
+    
+    "confirm_action": {
+      "description": "操作确认卡片",
+      "schema": {
+        "card_type": "confirm",
+        "header": {
+          "icon": "string",
+          "title": "string"
+        },
+        "content": {
+          "message": "string",
+          "details": "string (optional)"
+        },
+        "footer": {
+          "cancel_button": {
+            "text": "string",
+            "style": "secondary"
+          },
+          "confirm_button": {
+            "text": "string",
+            "style": "primary|danger",
+            "action": "string"
+          }
+        }
+      },
+      "example": {
+        "card_id": "card_20260308_003",
+        "card_type": "confirm",
+        "timestamp": 1709868360000,
+        "priority": "high",
+        "dismissible": true,
+        "header": {
+          "icon": "⚠️",
+          "title": "确认操作"
+        },
+        "content": {
+          "message": "你要关闭闹钟吗？",
+          "details": "当前闹钟: 明天 07:00"
+        },
+        "footer": {
+          "cancel_button": {"text": "取消", "style": "secondary"},
+          "confirm_button": {"text": "确认关闭", "style": "danger", "action": "dismiss_alarm"}
+        }
+      }
+    },
+    
+    "select_option": {
+      "description": "多选卡片",
+      "schema": {
+        "card_type": "select",
+        "header": {
+          "icon": "string",
+          "title": "string"
+        },
+        "options": [
+          {
+            "id": "string",
+            "icon": "string (optional)",
+            "label": "string",
+            "selected": "boolean"
+          }
+        ],
+        "multi_select": "boolean",
+        "footer": {
+          "cancel_button": "object",
+          "confirm_button": "object"
+        }
+      },
+      "example": {
+        "card_id": "card_20260308_004",
+        "card_type": "select",
+        "timestamp": 1709868360000,
+        "header": {
+          "icon": "🎵",
+          "title": "播放哪首歌？"
+        },
+        "options": [
+          {"id": "song_1", "label": "Shape of You - Ed Sheeran", "selected": false},
+          {"id": "song_2", "label": "Blinding Lights - The Weeknd", "selected": false},
+          {"id": "song_3", "label": "Perfect - Ed Sheeran", "selected": true}
+        ],
+        "multi_select": false,
+        "footer": {
+          "cancel_button": {"text": "取消", "style": "secondary"},
+          "confirm_button": {"text": "播放", "style": "primary", "action": "play_selected"}
+        }
+      }
+    },
+    
+    "progress_indicator": {
+      "description": "进度卡片",
+      "schema": {
+        "card_type": "progress",
+        "header": {
+          "icon": "string",
+          "title": "string"
+        },
+        "content": {
+          "item_name": "string",
+          "progress": "number (0-100)",
+          "status_text": "string (optional)"
+        },
+        "footer": {
+          "cancel_button": "object"
+        },
+        "updatable": "boolean"
+      },
+      "example": {
+        "card_id": "card_20260308_005",
+        "card_type": "progress",
+        "timestamp": 1709868360000,
+        "updatable": true,
+        "header": {
+          "icon": "📤",
+          "title": "正在发送文件..."
+        },
+        "content": {
+          "item_name": "报告.pdf (2.3MB)",
+          "progress": 45,
+          "status_text": "上传中..."
+        },
+        "footer": {
+          "cancel_button": {"text": "取消", "style": "secondary", "action": "cancel_upload"}
+        }
+      }
+    },
+    
+    "error_message": {
+      "description": "错误提示卡片",
+      "schema": {
+        "card_type": "error",
+        "header": {
+          "icon": "❌",
+          "title": "出错了"
+        },
+        "content": {
+          "error_code": "string (optional)",
+          "message": "string",
+          "suggestions": ["array of strings (optional)"]
+        },
+        "footer": {
+          "buttons": ["array of action buttons"]
+        }
+      },
+      "example": {
+        "card_id": "card_20260308_006",
+        "card_type": "error",
+        "timestamp": 1709868360000,
+        "priority": "high",
+        "header": {
+          "icon": "❌",
+          "title": "出错了"
+        },
+        "content": {
+          "error_code": "NET_ERR_001",
+          "message": "网络连接失败，请检查网络设置",
+          "suggestions": [
+            "检查WiFi是否开启",
+            "尝试切换到移动数据"
+          ]
+        },
+        "footer": {
+          "buttons": [
+            {"text": "重试", "style": "primary", "action": "retry"},
+            {"text": "设置网络", "style": "secondary", "action": "open_network_settings"},
+            {"text": "报告问题", "style": "secondary", "action": "report_issue"}
+          ]
+        }
+      }
+    }
+  },
+  
+  "card_rendering_rules": {
+    "position": {
+      "anchor": "bottom",
+      "margin_bottom_dp": 80,
+      "margin_horizontal_dp": 16,
+      "max_width_dp": 400,
+      "corner_radius_dp": 16
+    },
+    "shadow": {
+      "elevation_dp": 8,
+      "color": "#40000000"
+    },
+    "background": {
+      "color": "#1A1A24",
+      "stroke_width_dp": 1,
+      "stroke_color": "#33FFFFFF"
+    },
+    "typography": {
+      "header_text_size_sp": 18,
+      "header_text_color": "#FFFFFF",
+      "body_text_size_sp": 14,
+      "body_text_color": "#E0FFFFFF",
+      "secondary_text_size_sp": 12,
+      "secondary_text_color": "#80FFFFFF"
+    },
+    "spacing": {
+      "padding_horizontal_dp": 16,
+      "padding_vertical_dp": 12,
+      "item_spacing_dp": 8
+    },
+    "animation": {
+      "enter_duration_ms": 250,
+      "exit_duration_ms": 200,
+      "interpolator": "decelerate"
+    }
+  },
+  
+  "card_lifecycle": {
+    "creation": {
+      "trigger": "voice_response|system_event|user_action",
+      "queue_position": "last",
+      "max_queue_size": 5
+    },
+    "display": {
+      "show_duration_ms": {
+        "low_priority": 5000,
+        "medium_priority": 10000,
+        "high_priority": 0
+      },
+      "auto_dismiss": "boolean (based on priority)"
+    },
+    "dismissal": {
+      "methods": ["swipe_down", "tap_outside", "action_button"],
+      "on_dismiss": "callback_action"
+    },
+    "stacking": {
+      "strategy": "replace|stack|merge",
+      "max_visible": 1,
+      "history_size": 5
+    }
+  },
+  
+  "action_types": {
+    "navigation": ["open_url", "open_app", "open_settings", "back"],
+    "communication": ["call", "send_message", "email"],
+    "media": ["play", "pause", "stop", "next", "previous"],
+    "system": ["dismiss_alarm", "set_timer", "create_reminder"],
+    "card": ["dismiss", "expand", "collapse", "update_progress"],
+    "external": ["custom_intent", "deeplink"]
+  },
+  
+  "implementation_notes": {
+    "android_view_mapping": {
+      "card_root": "MaterialCardView",
+      "header": "LinearLayout with TextViews",
+      "content": "FrameLayout (dynamically inflated)",
+      "footer": "LinearLayout with MaterialButtons",
+      "progress": "ProgressBar",
+      "options": "RadioGroup or CheckBox group"
+    },
+    "data_binding": {
+      "use_view_binding": true,
+      "live_data_support": true,
+      "diff_util_enabled": true
+    },
+    "accessibility": {
+      "content_description_required": true,
+      "talkback_support": true,
+      "focus_order": "header -> content -> footer"
+    }
+  },
+  
+  "test_cards": [
+    {
+      "card_id": "test_welcome",
+      "card_type": "text",
+      "timestamp": 1709868360000,
+      "avatar": {"emoji": "🤖", "name": "Lobster"},
+      "content": {
+        "text": "欢迎使用Lobster Shell！\n长按屏幕，开始说话。",
+        "voice_playback": false
+      },
+      "actions": [
+        {"type": "more", "icon": "ic_more", "label": "更多"}
+      ]
+    },
+    {
+      "card_id": "test_weather",
+      "card_type": "info",
+      "header": {
+        "icon": "☀️",
+        "title": "北京 · 晴"
+      },
+      "items": [
+        {"label": "当前温度", "value": "22°C"},
+        {"label": "体感温度", "value": "24°C"},
+        {"label": "空气质量", "value": "优 (AQI 35)"}
+      ],
+      "footer": {
+        "buttons": [
+          {"text": "详细天气", "style": "primary", "action": "view_weather_detail"}
+        ]
+      }
+    }
+  ]
+}

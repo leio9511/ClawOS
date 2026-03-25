@@ -1,0 +1,124 @@
+{
+  "extracted_at": "2026-03-08T02:06:00Z",
+  "priority": "URGENT",
+  "source": "PRD v0.1 Draft",
+  
+  "launcher_declaration": {
+    "android_manifest": {
+      "activity_name": ".LobsterLauncherActivity",
+      "launch_mode": "singleTask",
+      "state_not_needed": true,
+      "exclude_from_recents": true,
+      "intent_filters": [
+        {
+          "action": "android.intent.action.MAIN",
+          "categories": [
+            "android.intent.category.HOME",
+            "android.intent.category.DEFAULT"
+          ]
+        }
+      ]
+    },
+    "description": "Lobster Shell注册为Android Launcher，实现开机自启动"
+  },
+  
+  "base_ui_layout": {
+    "root_container": {
+      "type": "FrameLayout",
+      "background": "#00000000",
+      "fits_system_windows": true
+    },
+    
+    "main_canvas": {
+      "type": "ConstraintLayout",
+      "width": "match_parent",
+      "height": "match_parent",
+      "background": "#0A0A0F",
+      "content": {
+        "hint_text": {
+          "text": "长按屏幕，开始说话",
+          "text_size": 18,
+          "text_color": "#80FFFFFF",
+          "position": "center"
+        },
+        "panic_hint_icon": {
+          "drawable": "ic_shield",
+          "position": "bottom_right",
+          "margin": "16dp",
+          "alpha": 0.5,
+          "size": "48dp"
+        }
+      }
+    },
+    
+    "voice_overlay": {
+      "type": "FrameLayout",
+      "visibility": "gone",
+      "background": "#CC000000",
+      "width": "match_parent",
+      "height": "match_parent",
+      "content": {
+        "waveform_view": {
+          "type": "custom",
+          "class": "com.lobster.shell.ui.WaveformView",
+          "width": "280dp",
+          "height": "120dp",
+          "position": "center",
+          "config": {
+            "wave_color_start": "#0088FF",
+            "wave_color_end": "#00CCFF",
+            "animation_fps": 60,
+            "sensitivity": 0.8
+          }
+        },
+        "status_text": {
+          "text": "正在听...",
+          "text_size": 16,
+          "text_color": "#FFFFFF",
+          "position": "below_waveform",
+          "margin_top": "24dp"
+        }
+      }
+    },
+    
+    "card_container": {
+      "type": "FrameLayout",
+      "id": "card_container",
+      "width": "match_parent",
+      "height": "wrap_content",
+      "position": "bottom",
+      "margin_bottom": "80dp",
+      "padding": "16dp"
+    }
+  },
+  
+  "theme_colors": {
+    "primary": "#0088FF",
+    "primary_light": "#00CCFF",
+    "background": "#0A0A0F",
+    "surface": "#1A1A24",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#80FFFFFF",
+    "error": "#FF4444",
+    "success": "#00CC66"
+  },
+  
+  "gesture_config": {
+    "long_press_threshold_ms": 500,
+    "panic_switch": {
+      "finger_count": 3,
+      "start_region_ratio": 0.15,
+      "min_swipe_distance_ratio": 0.25,
+      "max_arrive_time_diff_ms": 200,
+      "min_swipe_velocity_px_s": 300,
+      "max_swipe_velocity_px_s": 3000
+    }
+  },
+  
+  "performance_targets": {
+    "cold_start_ms": 2000,
+    "gesture_response_ms": 50,
+    "card_render_ms": 100,
+    "exit_time_ms": 1000
+  }
+}
